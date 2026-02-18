@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบแปลภาษามือ</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 { color: #2b7a78; }
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #3aafa9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover { background-color: #2b7a78; }
+
+video {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    background: black;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #17252a;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ระบบแปลภาษามือผ่านกล้อง</h1>
+
+<button onclick="startCamera()">เปิดกล้อง</button>
+<button onclick="simulateSign()">จำลองการแปล</button>
+
+<br>
+<video id="video" autoplay playsinline muted></video>
+
+<p id="status"></p>
+<div id="result">คำแปลจะแสดงตรงนี้</div>
+
+<script>
+const video = document.getElementById("video");
+const statusText = document.getElementById("status");
+const resultText = document.getElementById("result");
+
+// เปิดกล้อง
+async function startCamera() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        statusText.innerHTML = "✅ กล้องเปิดสำเร็จ";
+    } catch (error) {
+        statusText.innerHTML = "❌ ไม่สามารถเปิดกล้องได้";
+    }
+}
+
+// คำพื้นฐานตามภาพ
+const signs = [
+    "ขอบคุณ",
+    "ขอโทษ",
+    "เสียใจ",
+    "โชคดี",
+    "ชอบ",
+    "รัก",
+    "ไม่สบาย",
+    "หิว"
+];
+
+// จำลองการแปล (สุ่มคำเมื่อกดปุ่ม)
+function simulateSign() {
+    const randomIndex = Math.floor(Math.random() * signs.length);
+    resultText.innerHTML = "🖐 ตรวจพบภาษามือ: " + signs[randomIndex];
+}
+</script>
+
+</body>
+</html>
